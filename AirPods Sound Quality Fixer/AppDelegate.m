@@ -29,8 +29,12 @@ OSStatus callbackFunction(  AudioObjectID inObjectID,
 {
 
     printf( "default input device changed" );
-    // check default input
-    [ ( (__bridge  AppDelegate* ) inClientData ) listDevices ];
+    // CoreAudio delivers this callback on its own HAL queue, but listDevices
+    // rebuilds the NSStatusItem menu, which AppKit requires on the main thread.
+    AppDelegate* delegate = (__bridge AppDelegate* ) inClientData;
+    dispatch_async( dispatch_get_main_queue(), ^{
+        [ delegate listDevices ];
+    } );
 
     return 0;
 }
