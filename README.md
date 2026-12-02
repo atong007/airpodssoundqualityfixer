@@ -8,3 +8,11 @@ If you have more input devices you can select which device you want to force ove
 The app runs in the menu bar.
 
 Download the compiled application from [releases](https://github.com/milgra/airpodssoundqualityfixer/releases/tag/1.0)
+
+## Building
+
+Requires macOS 12 or newer. Build a universal (Apple Silicon + Intel) app with:
+
+```
+xcodebuild -project "AirPods Sound Quality Fixer.xcodeproj" -scheme "AirPods Sound Quality Fixer" -configuration Release -destination 'generic/platform=macOS' build
+```
